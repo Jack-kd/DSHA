@@ -72,6 +72,7 @@ PY
     "assets/offline-rootfs.bin" "assets/dsh-runtime.bin" \
     "assets/ubuntu-tools.bin" "assets/ubuntu-tools.layout" "assets/ubuntu-tools.manifest.json" \
     "assets/pnpm-runtime.bin" "assets/python-support.bin" \
+    "assets/glibc-python.bin" "assets/adb-wheels.bin" "assets/gh-cli.bin" \
     -d "$WORK/apk"
   # 注意：offline-rootfs.bytes/.sha256/.layout、dsh-runtime.sha256 是构建生成物，
   # 不能放入源目录（asset-deployment.json 会拒绝未注册源文件）。
@@ -79,6 +80,11 @@ PY
            ubuntu-tools.bin ubuntu-tools.layout ubuntu-tools.manifest.json \
            pnpm-runtime.bin python-support.bin; do
     cp "$WORK/apk/assets/$f" "$ASSETS/$f"
+  done
+  # v0.2.2 源码侧固定输入用 .tar.gz，APK 内以 .bin 打包（内容相同，仅扩展名不同）。
+  # 这些 .bin 是生成物，不能留在源目录，直接改名落为 .tar.gz。
+  for name in glibc-python adb-wheels gh-cli; do
+    cp "$WORK/apk/assets/${name}.bin" "$ASSETS/${name}.tar.gz"
   done
   echo "资产已放入 app/src/main/assets/"
 else

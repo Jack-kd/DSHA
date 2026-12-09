@@ -135,9 +135,23 @@ jobs:
             "assets/ubuntu-tools.bin" \
             "assets/ubuntu-tools.layout" \
             "assets/ubuntu-tools.manifest.json" \
+            "assets/glibc-python.bin" \
+            "assets/adb-wheels.bin" \
+            "assets/gh-cli.bin" \
+            "assets/pnpm-runtime.bin" \
+            "assets/python-support.bin" \
             -d /tmp/extracted
-          cp /tmp/extracted/assets/* app/src/main/assets/
-          ls -la app/src/main/assets/ | grep -E "offline-rootfs.bin|dsh-runtime.bin|ubuntu-tools"
+          # 只拷源侧合法输入；.bin 生成物（glibc-python/adb-wheels/gh-cli）
+          # 在源码侧须以 .tar.gz 命名（内容相同，仅扩展名不同），不能留 .bin。
+          for f in offline-rootfs.bin dsh-runtime.bin ubuntu-tools.bin \
+                   ubuntu-tools.layout ubuntu-tools.manifest.json \
+                   pnpm-runtime.bin python-support.bin; do
+            cp "/tmp/extracted/assets/$f" "app/src/main/assets/$f"
+          done
+          for name in glibc-python adb-wheels gh-cli; do
+            cp "/tmp/extracted/assets/${name}.bin" "app/src/main/assets/${name}.tar.gz"
+          done
+          ls -la app/src/main/assets/ | grep -E "offline-rootfs.bin|dsh-runtime.bin|ubuntu-tools|glibc-python"
 
       - name: 重建受管输入元数据与运行时描述符
         run: |
