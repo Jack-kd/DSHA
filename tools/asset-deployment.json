@@ -67,6 +67,7 @@
   "office-fonts-patch.json",
   "offline-rootfs.version",
   "pdf-compat-patch.json",
+  "flock-libc-patch.json",
   "permission-full-access-patch.json",
   "persona-compat-patch.json",
   "plugin-acorn.LICENSE",
