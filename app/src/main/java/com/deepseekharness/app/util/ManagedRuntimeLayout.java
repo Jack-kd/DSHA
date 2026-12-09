@@ -39,6 +39,7 @@ public final class ManagedRuntimeLayout {
           "plugin-semver.cjs",
           "register-builtin-plugins.py",
           "startup-observer.cjs",
+          "lag-warmup.cjs",
           "device-shell-policy.py",
           "adb-shell.py",
           "adb-pair.py",
